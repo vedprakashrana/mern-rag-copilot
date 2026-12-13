@@ -66,8 +66,7 @@ function chunkByLines(
         break;
       }
 
-      // If a single line exceeds maxChars (e.g. minified code or dense PDF paragraph),
-      // slice it into character windows cleanly.
+      // Slice single oversized lines (e.g. minified bundles) into character windows
       if (chunkLines.length === 0 && line.length > maxChars) {
         for (let offset = 0; offset < line.length; offset += maxChars - overlapChars) {
           const slice = line.slice(offset, offset + maxChars).trim();
@@ -124,7 +123,6 @@ function chunkByLines(
       break;
     }
 
-    // Backtrack for overlap
     let overlapBudget = overlapChars;
     let backSteps = 0;
     while (

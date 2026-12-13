@@ -108,7 +108,6 @@ export async function streamChat(req: Request, res: Response): Promise<void> {
     content: question,
   });
 
-  // Set up Server-Sent Events stream
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
@@ -121,7 +120,6 @@ export async function streamChat(req: Request, res: Response): Promise<void> {
   });
 
   try {
-    // Serve from Redis cache when enabled
     if (useCache) {
       const cached = await getCachedRagResponse(workspaceId, question);
       if (cached) {
@@ -130,7 +128,6 @@ export async function streamChat(req: Request, res: Response): Promise<void> {
           cached: true,
         });
 
-        // Stream cached tokens in small chunks for a smooth UI feel
         const chunkSize = 32;
         for (let i = 0; i < cached.answer.length; i += chunkSize) {
           if (abortController.signal.aborted) break;

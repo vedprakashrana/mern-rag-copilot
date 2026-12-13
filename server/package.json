@@ -1,7 +1,7 @@
 {
   "name": "mern-rag-copilot-server",
   "version": "1.0.0",
-  "description": "Backend API & BullMQ RAG ingestion worker for MERN Codebase & Tech Docs Q&A Copilot",
+  "description": "Express API and BullMQ ingestion worker for DevDocs Copilot",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

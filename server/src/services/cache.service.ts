@@ -9,7 +9,7 @@ export interface CachedRagResponse {
   createdAt: string;
 }
 
-const DEFAULT_CACHE_TTL_SEC = 60 * 60; // 1 hour
+const DEFAULT_CACHE_TTL_SEC = 60 * 60 * 24; // 24 hours
 
 export function hashQuestion(question: string): string {
   const normalized = question.trim().toLowerCase().replace(/\s+/g, ' ');
