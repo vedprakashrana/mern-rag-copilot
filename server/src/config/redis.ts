@@ -2,6 +2,7 @@ import IORedis from 'ioredis';
 import { env } from './env';
 
 export const redisClient = new IORedis(env.REDIS_URL, {
+  family: 0,
   maxRetriesPerRequest: 3,
   enableReadyCheck: true,
   retryStrategy(times) {
@@ -22,6 +23,7 @@ redisClient.on('error', (err) => {
  */
 export function createBullMQConnection(): IORedis {
   const conn = new IORedis(env.REDIS_URL, {
+    family: 0,
     maxRetriesPerRequest: null,
     enableReadyCheck: false,
     retryStrategy(times) {
